@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "spectral_representation": "source_native_unchanged_no_one_sided_conversion",
+  "datasets": {
+    "LUCAS2009": {
+      "rows": 17916,
+      "point_ids_dtype": "int64",
+      "point_ids_sha256": "710741de71a9cb19a6027dce53c743aa270d939653009e9550bc8609cc92be57",
+      "splits": {
+        "random5.npz": {
+          "fold_sizes": {
+            "fold_val_0": 3584,
+            "fold_val_1": 3583,
+            "fold_val_2": 3583,
+            "fold_val_3": 3583,
+            "fold_val_4": 3583
+          }
+        },
+        "spatial5.npz": {
+          "fold_sizes": {
+            "fold_val_0": 4432,
+            "fold_val_1": 3818,
+            "fold_val_2": 3294,
+            "fold_val_3": 5048,
+            "fold_val_4": 1324
+          }
+        }
+      }
+    },
+    "LUCAS2015": {
+      "rows": 21782,
+      "point_ids_dtype": "int64",
+      "point_ids_sha256": "959ac61857894a4e9cd95adae91cb2333aec8246d06c09a797937c8252db1d7d",
+      "splits": {
+        "country10.npz": {
+          "fold_sizes": {
+            "fold_val_0": 4026,
+            "fold_val_1": 3028,
+            "fold_val_2": 1890,
+            "fold_val_3": 1831,
+            "fold_val_4": 1815,
+            "fold_val_5": 1829,
+            "fold_val_6": 1859,
+            "fold_val_7": 1872,
+            "fold_val_8": 1813,
+            "fold_val_9": 1819
+          }
+        },
+        "random5.npz": {
+          "fold_sizes": {
+            "fold_val_0": 4357,
+            "fold_val_1": 4357,
+            "fold_val_2": 4356,
+            "fold_val_3": 4356,
+            "fold_val_4": 4356
+          }
+        },
+        "spatial10.npz": {
+          "fold_sizes": {
+            "fold_val_0": 1867,
+            "fold_val_1": 2253,
+            "fold_val_2": 2962,
+            "fold_val_3": 4502,
+            "fold_val_4": 1742,
+            "fold_val_5": 2103,
+            "fold_val_6": 938,
+            "fold_val_7": 2296,
+            "fold_val_8": 1073,
+            "fold_val_9": 2046
+          }
+        }
+      }
+    },
+    "LUCAS2009_2015_revisit": {
+      "rows": 14681,
+      "point_ids_dtype": "int64",
+      "point_ids_sha256": "350400baae251439a2b224a3b57a04438b77fc8b88902fb5f0a8410e23de9b83",
+      "splits": {
+        "random5.npz": {
+          "fold_sizes": {
+            "fold_val_0": 2937,
+            "fold_val_1": 2936,
+            "fold_val_2": 2936,
+            "fold_val_3": 2936,
+            "fold_val_4": 2936
+          }
+        }
+      }
+    }
+  }
+}

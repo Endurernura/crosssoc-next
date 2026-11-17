@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+Data/processed/
+Data/verification_*.json
+Data/raw/**/*
+!Data/raw/**/
+!Data/raw/**/.gitkeep
+results/
+*.pt
+*.pth
+*.ckpt
+*.joblib

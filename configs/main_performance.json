@@ -1,0 +1,51 @@
+{
+  "_note": "Documentation only. exp/protocol.py is the authoritative definition; every entry point imports it.",
+  "model_name": "next",
+  "scenarios": {
+    "l09_random5": 5,
+    "l09_spatial5": 5,
+    "l15_random5": 5,
+    "l15_spatial10": 10,
+    "l15_country10": 10,
+    "transfer_09_to_15": 5,
+    "transfer_15_to_09": 5
+  },
+  "total_folds": 45,
+  "training": {
+    "epochs": 50,
+    "patience": 20,
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.03,
+    "schedule": "cosine",
+    "clip_norm": 1,
+    "seed": "42+fold",
+    "loss": "MSE on standardized SOC",
+    "target_standardization": "source-training mean and standard deviation"
+  },
+  "model": {
+    "n_bands": 4200,
+    "bands_per_token": 20,
+    "n_tokens": 210,
+    "d_model": 128,
+    "blocks": 4,
+    "conv_kernels": [31, 7, 5],
+    "conv_strides": [20, 1, 1],
+    "conv_paddings": [15, 3, 2],
+    "conv_channels": [1, 32, 64, 128],
+    "receptive_field_bands": 231,
+    "token_mixer": "depthwise width 3 along tokens + pointwise width 1 across features",
+    "pooling": "mean and max over tokens",
+    "head": "Linear(256,128) -> GELU -> Linear(128,1), scalar SOC",
+    "parameters": 327313,
+    "conv_linear_macs_per_spectrum": 53463616
+  },
+  "ablations": ["full", "linear_patch20", "no_bandnorm", "no_token_mixer", "no_schedule_clip"],
+  "ablation_grid": {
+    "scenarios": ["l09_spatial5", "transfer_09_to_15", "transfer_15_to_09"],
+    "folds": 5,
+    "total_runs": 75
+  }
+}
