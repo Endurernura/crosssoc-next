@@ -20,7 +20,7 @@ def interval(df, col):
     n = len(z)
     if n < 4:
         return dict(low=None, high=None, countries=n)
-    rng = np.random.default_rng(20261023)
+    rng = np.random.default_rng(20261111)
     ix = rng.integers(0, n, (999, n))
     v = z["sum"].to_numpy()[ix].sum(1) / z["count"].to_numpy()[ix].sum(1)
     return dict(low=float(np.quantile(v, .025)), high=float(np.quantile(v, .975)), countries=n)

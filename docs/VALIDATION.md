@@ -1,4 +1,4 @@
-# Validation record
+# Historical validation record
 
 Validation date: 2026-11-17. This record applies to the scalar-head revision of the NEXT-only package.
 
@@ -19,7 +19,7 @@ Validation date: 2026-11-17. This record applies to the scalar-head revision of 
 
 ## Scope
 
-A complete 45-fold main retraining, the 75-run ablation matrix and a full real-data reproduction of the representation analyses were not run during packaging. Only the recorded final NEXT metrics are included in `reference_results`. The training, ablation and analysis paths are exercised by the tests above; the smoke runs are not new performance results.
+A complete 45-fold main retraining, the 75-run ablation matrix and a full real-data reproduction of the representation analyses were not run during packaging. See [the scalar analysis results](../research_data/) for the current tables. This historical validation record describes implementation checks only. The training, ablation and analysis paths are exercised by the tests above; the smoke runs are not new performance results.
 
 The experiment commands require the input arrays and tables described in `Data/README.md`. Exact paper results across hardware and software environments are not guaranteed. The checkpoint-selection protocol is preserved.
 

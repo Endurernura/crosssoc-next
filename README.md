@@ -1,6 +1,6 @@
 # CrossSOC NEXT
 
-Code accompanying the article "Efficient spectral modeling for cross-regional soil organic carbon prediction and soil-condition-dependent spectral relationships with CrossSOC NEXT", submitted to *Artificial Intelligence in Agriculture*.
+Code for "Machine learning suggests distinct roles for soil texture and land cover in the relationship between soil spectra and organic carbon".
 
 ![architecture of CrossSOC NEXT](figure_1.png)
 
@@ -24,7 +24,7 @@ For GPU runs, install the appropriate official PyTorch CUDA wheel for your syste
 - `exp/analysis/`: representation geometry, transfer probes, nested readouts, subgroup and common-support analyses.
 - `Data/`: location for the reader-supplied experiment inputs (see Section 3).
 - `configs/main_performance.json`: the main experimental protocol in machine-readable form.
-- `reference_results/`: recorded fold and aggregate metrics of the 45 main-performance runs (legacy 25-column checkpoint layout; see its README).
+- [research_data/](research_data/): aggregate results, verification scripts and reproducibility notes for the scalar model.
 
 ## 3. Data
 
@@ -38,8 +38,8 @@ LUCAS data are only available at the European Soil Data Centre (ESDAC). We are n
 The experiment loaders consume prepared arrays. Preparing them is a separate, reader-side stage with four steps. We also strongly suggest that readers use this protocol to implement CrossSOC NEXT on their private datasets to avoid problems.
 
 1. **Download** the 2009 topsoil properties and multispectral absorbance files, and the 2015 topsoil properties (`LUCAS_Topsoil_2015_20200323.csv`) and 2015 multispectral files (`LUCAS2015_spectra.zip`, which nests 28 per-country archives).
-2. **Assemble spectra per point.** Each point normally carries replicate scans: average the valid replicates by POINT_ID. Keep the quantity supplied by JRC (absorbance) unchanged; do not apply a one-sided `R = 10**(-A)` conversion to one year, because the 2009 and 2015 arrays must remain in one common representation. Drop non-finite and flat scans, place every spectrum on the fixed axis of 4,200 bands at 0.5 nm from 400.0 to 2499.5 nm, and store as `float32`.
-3. **Build the feature tables.** One row per retained point, sorted by ascending `POINT_ID`, with the columns listed in [Data/README.md](Data/README.md). Rows, spectra and POINT_IDs must be in the same order. Retain points with a measured organic carbon value.
+2. **Assemble spectra per point.** For 2009, retain REP1 at field duplicates. For 2015, average the valid scans by POINT_ID. Keep the quantity supplied by JRC (absorbance) unchanged; do not apply a one-sided `R = 10**(-A)` conversion to one year, because the 2009 and 2015 arrays must remain in one common representation. Drop non-finite and flat scans, place every spectrum on the fixed axis of 4,200 bands at 0.5 nm from 400.0 to 2499.5 nm, and store as `float32`.
+3. **Build the feature tables.** One row per retained point, sorted by ascending `POINT_ID`, with the columns listed in [Data/README.md](Data/README.md). Rows, spectra and POINT_IDs must be in the same order. For 2009, use the corrected survey file, retain REP1 at field duplicates and require complete clay, silt, sand, water pH, SOC, calcium carbonate and cation exchange capacity. For 2015, require measured SOC after averaging valid scans at each site.
 4. **Place the files** under `Data/processed/<dataset>/` and run any experiment: the fold definitions are applied automatically, and the loader refuses to run if the row count or the POINT_ID order differs from the frozen definition (Section 3.2).
 
 The three datasets used by the paper are `LUCAS2009` (17,916 points), `LUCAS2015` (21,782 points) and `LUCAS2009_2015_revisit` (14,681 points measured in both years). `LUCAS2009` is also needed for the 2015 texture proxy and for the revisit cohort.
@@ -111,3 +111,7 @@ python -m exp.performance.benchmark --device cuda --bf16 --batch-size 32 --outpu
 ```
 
 The script reports latency, throughput, parameter count, peak allocated GPU memory, and convolution/linear FLOPs for NEXT in isolation. Latency is measured after warm-up with explicit GPU synchronization. `conv_linear_flops_per_sample` counts each multiply-add as two operations, excluding normalization, nonlinearities and reductions; `conv_linear_macs_per_sample` gives the multiply-accumulate count quoted in the paper.
+
+## Scalar analysis version
+
+The AC country-resampling analysis uses 999 bootstrap replicates and seed 20261111. The six frozen partition files contain positional indices. Do not publish inputs, sample identifiers, site-level predictions or feature matrices generated during analysis. The original surveys must be obtained under the ESDAC licences. External baseline implementations are not part of this repository.

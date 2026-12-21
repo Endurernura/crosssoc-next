@@ -1,0 +1,13 @@
+cohort,contrast,target,cross_cost
+S09,crop_grass,cereal,0.3216841564185037
+S09,crop_grass,grassland,0.2072026643526176
+S09,texture,sandy,12.351985251537824
+S09,texture,clayey,6.16358783387468
+T09,crop_grass,cereal,0.0048071951455397
+T09,crop_grass,grassland,0.1051103426512437
+T09,texture,sandy,16.022496067056565
+T09,texture,clayey,4.812964268584253
+T15,crop_grass,cereal,0.8329641369036761
+T15,crop_grass,grassland,0.0577555888147505
+T15,texture,sandy,11.977368598435016
+T15,texture,clayey,3.157608088560719
